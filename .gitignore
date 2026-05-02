@@ -1,0 +1,33 @@
+# Virtual environments
+sentio_env/
+.venv/
+venv/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Cython generated files
+sentiocore/_core/*.c
+sentiocore/_core/*.pyd
+sentiocore/_core/*.so
+
+# IDE
+.vscode/
+
+# Datasets (too big for GitHub)
+amazon_review_polarity_csv/
+
+# Personal files (don't share)
+notes/
+*.ipynb
+*.docx
+
+# OS
+.DS_Store
+Thumbs.db

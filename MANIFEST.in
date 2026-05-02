@@ -1,0 +1,7 @@
+include README.md
+include pyproject.toml
+recursive-include models *.pkl
+recursive-exclude sentiocore/_core *.pyx
+recursive-exclude sentiocore/_core *.c
+recursive-exclude build *
+recursive-exclude **/__pycache__ *

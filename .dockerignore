@@ -1,0 +1,22 @@
+# Don't copy these into the Docker image
+sentio_env/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+
+# Build artifacts (we'll rebuild inside the container)
+sentiocore/_core/*.c
+sentiocore/_core/*.pyd
+sentiocore/_core/*.so
+
+# Project files we don't need in the image
+amazon_review_polarity_csv/
+*.ipynb
+*.html
+.git/
+.gitignore
