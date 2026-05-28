@@ -1,22 +1,75 @@
-<h1 align="left">SentioCore 🧠</h1>
+# SentioCore
 
-###
+SentioCore is a sentiment and intent intelligence project with a hybrid architecture:
 
-<p align="left">A deployable multilingual sentiment & intent intelligence library — written in Python, accelerated with Cython, served via FastAPI.</p>
+- Python/Cython model service (`FastAPI`) for inference
+- Node.js backend gateway (`Express + MongoDB`) for app/API orchestration
+- React frontend (`Vite`) for user interaction
 
-###
+This keeps ML logic in Python while using MERN patterns for product features and persistence.
 
-<h2 align="left">About this project</h2>
+## What This Project Solves
 
-###
+- Analyze user text for sentiment (`Positive`, `Negative`, `Neutral`)
+- Extract business-useful entities (for example: `PRODUCT`, `AMOUNT`, `ACTION`)
+- Support both single-text and batch analysis
+- Store analysis history in MongoDB through the gateway backend
 
-<p align="left">✨ Built for the SentioCore Industry-Level NLP Problem Statement<br>⚡ Cython-compiled core for production-grade speed<br>🎯 Sentiment classification + entity extraction (PRODUCT, AMOUNT, ACTION)<br>🔌 REST microservice with auto-generated API docs<br>🐳 Docker-ready, CI-ready, pip-installable</p>
+## Architecture
 
-###
+```text
+Frontend (React :5173)
+        ->
+Backend Gateway (Express :5000)
+        ->
+Model Service (FastAPI :8001)
+        ->
+Backend (save to MongoDB, return response)
+        ->
+Frontend
+```
 
-<h2 align="left">Quick Start</h2>
+## Tech Stack
 
-###
+- Python 3.10+
+- Cython (compiled core modules)
+- FastAPI + Uvicorn
+- Node.js + Express
+- MongoDB + Mongoose
+- React + Vite
+- Pytest
+- Docker (for model-service containerization)
+
+## Repository Structure
+
+```text
+SentioCore_Problem_Statement/
+├── sentiocore/                 # Core analyzer package
+├── service/                    # FastAPI model service
+├── backend/                    # Express gateway + MongoDB integration
+├── frontend/                   # React UI
+├── models/                     # Model artifacts used by analyzer
+├── tests/                      # Python tests
+├── Dockerfile                  # Docker image for FastAPI service
+└── pyproject.toml
+```
+
+## Core Features
+
+- Single-text analysis via `/analyze`
+- Batch analysis via `/batch` (up to 512 texts)
+- Health checks
+- Mongo-backed history (`/history`)
+- Frontend panels for single and batch workflows
+
+## Prerequisites
+
+- Python `>=3.10`
+- Node.js `>=18`
+- MongoDB (local or Atlas)
+- Git
+
+## 1) Use as a Python Library
 
 ```bash
 pip install sentiocore
@@ -25,134 +78,157 @@ pip install sentiocore
 ```python
 from sentiocore import Analyzer
 
-a = Analyzer()
-result = a.analyze("This product is amazing! I want to buy more.")
+analyzer = Analyzer()
+result = analyzer.analyze("This product is amazing! I want to buy more.")
 print(result)
-# {'sentiment': 'Positive', 'score': 0.94, 'entities': [...], 'tokens': [...]}
 ```
 
-###
+## 2) Run Full Stack Locally
 
-<h2 align="left">Tech Stack</h2>
+Run these in 3 terminals.
 
-###
-
-<div align="left">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" height="40" alt="python logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" height="40" alt="cython logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg" height="40" alt="scikit-learn logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" height="40" alt="numpy logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" height="40" alt="pandas logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" height="40" alt="fastapi logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" height="40" alt="docker logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/githubactions/githubactions-original.svg" height="40" alt="github actions logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytest/pytest-original.svg" height="40" alt="pytest logo" />
-</div>
-
-###
-
-<h2 align="left">Architecture</h2>
-
-###
-
-<p align="left"><strong>Three-layer design with one-way dependency:</strong></p>
-
-###
-
-<h2 align="left">Features</h2>
-
-###
-
-<p align="left">✅ Sentiment classification (positive / negative)<br>✅ Confidence scores using sigmoid-calibrated decision values<br>✅ Entity extraction (PRODUCT, AMOUNT, ACTION) via compiled regex<br>✅ Single + batch inference modes<br>✅ Lazy + cached model loading<br>✅ REST microservice with /analyze, /batch, /health endpoints<br>✅ Auto-generated OpenAPI docs at /docs</p>
-
-###
-
-<h2 align="left">REST API</h2>
-
-###
+### Terminal A: FastAPI model service
 
 ```bash
-pip install sentiocore[service]
-uvicorn service.main:app --port 8001
+cd "c:\Users\Hp\OneDrive\Desktop\internship\SentioCore_Problem_Statement"
+python -m uvicorn service.main:app --host 127.0.0.1 --port 8001 --reload
 ```
 
-Then visit http://localhost:8001/docs for interactive API documentation.
-
-###
-
-<h2 align="left">MERN Backend (Node + Express + MongoDB)</h2>
-
-###
+### Terminal B: Node backend gateway
 
 ```bash
-cd backend
+cd "c:\Users\Hp\OneDrive\Desktop\internship\SentioCore_Problem_Statement\backend"
 npm install
 cp .env.example .env
 npm run dev
 ```
 
-Backend runs on `http://localhost:5000`.
-It forwards inference requests to FastAPI model service at `FASTAPI_BASE_URL` (default: `http://127.0.0.1:8001`).
+### Terminal C: React frontend
 
-Endpoints:
+```bash
+cd "c:\Users\Hp\OneDrive\Desktop\internship\SentioCore_Problem_Statement\frontend"
+npm install
+cp .env.example .env
+npm run dev
+```
+
+### Access URLs
+
+- Frontend: `http://localhost:5173`
+- Backend gateway: `http://localhost:5000`
+- FastAPI docs: `http://127.0.0.1:8001/docs`
+
+## Environment Variables
+
+### Backend (`backend/.env`)
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `PORT` | `5000` | Express server port |
+| `MONGODB_URI` | `mongodb://127.0.0.1:27017/sentiocore` | Mongo connection string |
+| `CORS_ORIGIN` | `http://localhost:5173` | Allowed frontend origin |
+| `FASTAPI_BASE_URL` | `http://127.0.0.1:8001` | Model-service base URL |
+| `FASTAPI_TIMEOUT_MS` | `12000` | Gateway-to-model timeout |
+
+### Frontend (`frontend/.env`)
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `VITE_API_BASE_URL` | `http://127.0.0.1:5000` | Gateway base URL |
+
+## API Reference
+
+### Backend Gateway Endpoints (`:5000`)
+
 - `GET /health`
-- `POST /analyze` with `{ "text": "..." }`
-- `POST /batch` with `{ "texts": ["...", "..."] }`
+- `POST /analyze`
+- `POST /batch`
 - `GET /history?limit=20`
 
-###
+#### `POST /analyze` request
 
-<h2 align="left">React Frontend (MERN-style UI)</h2>
-
-###
-
-```bash
-cd frontend
-npm install
-cp .env.example .env
-npm run dev
+```json
+{
+  "text": "Terrible quality, want a refund of $10"
+}
 ```
 
-Frontend runs on `http://localhost:5173` and calls the backend at `VITE_API_BASE_URL` (default: `http://127.0.0.1:5000`).
+#### `POST /analyze` response (example)
 
-### Full flow
+```json
+{
+  "sentiment": "Negative",
+  "score": 0.86,
+  "entities": [
+    { "label": "AMOUNT", "text": "$10" },
+    { "label": "ACTION", "text": "refund" }
+  ],
+  "tokens": ["terrible", "quality", "want", "a", "refund", "of", "$10"],
+  "id": "6656f3..."
+}
+```
 
-`Frontend (React :5173) -> Backend Gateway (Express :5000) -> Model Service (FastAPI :8001) -> Backend -> Frontend`
+### FastAPI Model Endpoints (`:8001`)
 
-### Frontend features
+- `GET /health`
+- `POST /analyze`
+- `POST /batch`
 
-- Single text sentiment analysis
-- Batch sentiment analysis (one line = one input)
-- API health check status
-- Result cards and table for sentiment, confidence, and entities
+These endpoints are consumed by the Node gateway.
 
-###
+## Data Persistence (MongoDB)
 
-<h2 align="left">Performance Targets</h2>
+`Analysis` documents store:
 
-###
+- `inputText`
+- `sentiment`
+- `score`
+- `entities`
+- `tokens`
+- `mode` (`single` or `batch`)
+- timestamps (`createdAt`, `updatedAt`)
+
+## Testing
+
+### Python tests
+
+```bash
+pytest -q
+```
+
+## Docker (FastAPI service)
+
+The provided `Dockerfile` builds and runs the Python model service.
+
+```bash
+docker build -t sentiocore-model .
+docker run -p 8000:8000 sentiocore-model
+```
+
+If you use Docker on `:8000`, update backend env:
+
+```bash
+FASTAPI_BASE_URL=http://127.0.0.1:8000
+```
+
+## Troubleshooting
+
+- `npm` blocked in PowerShell: run `cmd /c npm install` and `cmd /c npm run dev`
+- CORS error in browser: ensure backend `CORS_ORIGIN` matches frontend URL
+- Gateway says model disconnected: verify FastAPI is running on `FASTAPI_BASE_URL`
+- Empty history: check MongoDB is running and `MONGODB_URI` is valid
+
+## Performance Targets
 
 | Metric | Target |
 |---|---|
-| Classification F1 | ≥ 0.85 |
-| Single-text latency | ≤ 8 ms |
-| Batch throughput | ≥ 500 texts/sec |
-| Docker image size | ≤ 300 MB |
-| Test coverage | ≥ 90% |
-| Cold start time | ≤ 2 s |
+| Classification F1 | >= 0.85 |
+| Single-text latency | <= 8 ms |
+| Batch throughput | >= 500 texts/sec |
+| Docker image size | <= 300 MB |
+| Test coverage | >= 90% |
+| Cold start time | <= 2 s |
 
-###
+## License
 
-<h2 align="left">License</h2>
-
-###
-
-<p align="left">MIT</p>
+MIT
