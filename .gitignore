@@ -6,6 +6,8 @@ venv/
 # Build artifacts
 build/
 dist/
+frontend/node_modules/
+backend/node_modules/
 *.egg-info/
 
 # Python cache

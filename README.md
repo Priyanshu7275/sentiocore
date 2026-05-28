@@ -81,10 +81,58 @@ print(result)
 
 ```bash
 pip install sentiocore[service]
-uvicorn service.main:app --port 8000
+uvicorn service.main:app --port 8001
 ```
 
-Then visit http://localhost:8000/docs for interactive API documentation.
+Then visit http://localhost:8001/docs for interactive API documentation.
+
+###
+
+<h2 align="left">MERN Backend (Node + Express + MongoDB)</h2>
+
+###
+
+```bash
+cd backend
+npm install
+cp .env.example .env
+npm run dev
+```
+
+Backend runs on `http://localhost:5000`.
+It forwards inference requests to FastAPI model service at `FASTAPI_BASE_URL` (default: `http://127.0.0.1:8001`).
+
+Endpoints:
+- `GET /health`
+- `POST /analyze` with `{ "text": "..." }`
+- `POST /batch` with `{ "texts": ["...", "..."] }`
+- `GET /history?limit=20`
+
+###
+
+<h2 align="left">React Frontend (MERN-style UI)</h2>
+
+###
+
+```bash
+cd frontend
+npm install
+cp .env.example .env
+npm run dev
+```
+
+Frontend runs on `http://localhost:5173` and calls the backend at `VITE_API_BASE_URL` (default: `http://127.0.0.1:5000`).
+
+### Full flow
+
+`Frontend (React :5173) -> Backend Gateway (Express :5000) -> Model Service (FastAPI :8001) -> Backend -> Frontend`
+
+### Frontend features
+
+- Single text sentiment analysis
+- Batch sentiment analysis (one line = one input)
+- API health check status
+- Result cards and table for sentiment, confidence, and entities
 
 ###
 
